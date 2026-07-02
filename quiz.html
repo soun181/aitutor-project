@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ka" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>AITUTOR — ქვიზი</title>
+<meta name="description" content="შეამოწმე შენი ცოდნა მანქანური სწავლების საკითხებში — დროსთან და ქულებთან ერთად.">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700&family=Noto+Serif+Georgian:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/variables.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/quiz.css">
+</head>
+<body>
+
+<div class="loader-screen" aria-hidden="true">
+  <div class="loader-ring"></div>
+  <span>იტვირთება ქვიზი…</span>
+</div>
+
+<div class="bg-layer"><canvas id="bg-particles"></canvas></div>
+<canvas id="bg-matrix" class="matrix-canvas"></canvas>
+<div class="bg-mesh" aria-hidden="true"><span></span><span></span><span></span></div>
+<div class="bg-grid" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="container">
+    <a href="dashboard.html" class="logo"><span class="dot">●</span> AITUTOR</a>
+    <nav class="main-nav" aria-label="მთავარი ნავიგაცია">
+      <ul>
+        <li><a href="dashboard.html">დაფა</a></li>
+        <li><a href="quiz.html" class="is-active">ქვიზი</a></li>
+        <li><a href="dashboard.html#leaderboard">ლიდერბორდი</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <button class="btn btn-icon btn-ghost theme-toggle" aria-label="თემის შეცვლა"><span data-icon>☀️</span></button>
+      <span data-auth-slot></span>
+      <button class="burger" aria-label="მენიუ"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-drawer">
+  <ul>
+    <li><a href="dashboard.html">დაფა</a></li>
+    <li><a href="quiz.html">ქვიზი</a></li>
+    <li><a href="dashboard.html#leaderboard">ლიდერბორდი</a></li>
+  </ul>
+</div>
+
+<main class="quiz-shell container">
+
+  <!-- STAGE 1: setup -->
+  <section id="quiz-setup" class="quiz-stage">
+    <div class="section-head reveal" style="text-align:center;">
+      <span class="eyebrow" style="justify-content:center;">ცოდნის შემოწმება</span>
+      <h1>აირჩიე ქვიზი</h1>
+      <p class="text-muted">შემთხვევითი კითხვები, ტაიმერი და ქულები — გაიარე თემა და მოიპოვე სერტიფიკატი 🏆</p>
+    </div>
+    <div class="quiz-topic-grid" id="quiz-topic-grid"></div>
+    <div class="quiz-length-row reveal">
+      <span>კითხვების რაოდენობა:</span>
+      <div class="tabs" id="quiz-length-tabs">
+        <button class="tab-btn is-active" data-len="5">5</button>
+        <button class="tab-btn" data-len="8">8</button>
+        <button class="tab-btn" data-len="12">ყველა</button>
+      </div>
+    </div>
+    <div class="quiz-start-btn-wrap reveal">
+      <button class="btn btn-primary shimmer" id="quiz-start-btn" disabled>აირჩიე თემა ↑</button>
+    </div>
+  </section>
+
+  <!-- STAGE 2: question -->
+  <section id="quiz-play" class="quiz-stage" hidden>
+    <div class="quiz-top-bar">
+      <div class="progress-bar" style="flex:1;"><i id="quiz-progress-bar" style="width:0%;"></i></div>
+      <span class="badge" id="quiz-progress-label">1 / 5</span>
+    </div>
+    <div class="gradient-border">
+      <div class="glass quiz-card">
+        <div class="quiz-timer-row">
+          <svg class="ring" width="56" height="56" viewBox="0 0 56 56">
+            <circle class="ring-track" cx="28" cy="28" r="24"/>
+            <circle class="ring-fill" id="timer-ring" cx="28" cy="28" r="24" stroke-dasharray="150.8" stroke-dashoffset="0"/>
+          </svg>
+          <span id="timer-label" class="timer-label">20</span>
+          <span class="badge badge-cyan" id="quiz-score-badge">ქულა: 0</span>
+        </div>
+        <h2 id="question-text">კითხვა…</h2>
+        <div class="quiz-options" id="quiz-options"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STAGE 3: results -->
+  <section id="quiz-results" class="quiz-stage" hidden>
+    <div class="gradient-border reveal" style="max-width:640px; margin-inline:auto;">
+      <div class="glass results-card">
+        <div id="results-emoji" style="font-size:3.5rem; text-align:center;">🎉</div>
+        <h2 id="results-title" style="text-align:center;">შედეგი</h2>
+        <p class="text-muted" id="results-sub" style="text-align:center;"></p>
+        <div class="results-score-row">
+          <svg class="ring" width="140" height="140" viewBox="0 0 140 140">
+            <circle class="ring-track" cx="70" cy="70" r="60"/>
+            <circle class="ring-fill" id="results-ring" cx="70" cy="70" r="60" stroke-dasharray="377" stroke-dashoffset="377"/>
+          </svg>
+          <strong id="results-pct">0%</strong>
+        </div>
+        <div class="results-actions">
+          <button class="btn btn-primary shimmer" id="cert-btn">🏆 სერტიფიკატის გადმოწერა</button>
+          <button class="btn btn-ghost" id="retry-btn">↺ თავიდან ცდა</button>
+          <a class="btn btn-ghost" href="dashboard.html">დაფაზე დაბრუნება</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<canvas id="cert-canvas" width="1200" height="800" style="display:none;"></canvas>
+
+<footer class="site-footer">
+  <div class="container">
+    <span>© 2026 AITUTOR — ფინალური პროექტი, ფრონტ-ენდ დეველოპმენტი</span>
+    <ul class="footer-links">
+      <li><a href="dashboard.html">დაფა</a></li>
+      <li><a href="#" id="matrix-toggle">matrix ✨</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script src="js/utils.js"></script>
+<script src="js/api.js"></script>
+<script src="js/lessons-data.js"></script>
+<script src="js/quiz-data.js"></script>
+<script src="js/particles.js"></script>
+<script src="js/theme.js"></script>
+<script src="js/nav.js"></script>
+<script src="js/quiz.js"></script>
+</body>
+</html>

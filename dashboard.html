@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ka" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>AITUTOR — დაფა</title>
+<meta name="description" content="შენი სასწავლო დაფა — თემები, პროგრესი და ქვიზების შედეგები.">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700&family=Noto+Serif+Georgian:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/variables.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+<div class="loader-screen" aria-hidden="true">
+  <div class="loader-ring"></div>
+  <span>იტვირთება დაფა…</span>
+</div>
+
+<div class="bg-layer"><canvas id="bg-particles"></canvas></div>
+<canvas id="bg-matrix" class="matrix-canvas"></canvas>
+<div class="bg-mesh" aria-hidden="true"><span></span><span></span><span></span></div>
+<div class="bg-grid" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="container">
+    <a href="dashboard.html" class="logo"><span class="dot">●</span> AITUTOR</a>
+    <nav class="main-nav" aria-label="მთავარი ნავიგაცია">
+      <ul>
+        <li><a href="dashboard.html">დაფა</a></li>
+        <li><a href="quiz.html">ქვიზი</a></li>
+        <li><a href="dashboard.html#leaderboard">ლიდერბორდი</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <button class="btn btn-icon btn-ghost theme-toggle" aria-label="თემის შეცვლა"><span data-icon>☀️</span></button>
+      <span data-auth-slot></span>
+      <button class="burger" aria-label="მენიუ"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-drawer">
+  <ul>
+    <li><a href="dashboard.html">დაფა</a></li>
+    <li><a href="quiz.html">ქვიზი</a></li>
+    <li><a href="dashboard.html#leaderboard">ლიდერბორდი</a></li>
+  </ul>
+</div>
+
+<main>
+  <section class="section dash-hero">
+    <div class="container dash-hero-grid">
+      <div class="reveal">
+        <span class="eyebrow">პირადი დაფა</span>
+        <h1 id="welcome-title">მოგესალმები! 👋</h1>
+        <p class="text-muted" id="welcome-sub">განაგრძე იქიდან, სადაც შეჩერდი — სამივე მიდგომა გელოდება ინტერაქტიული დემონსტრაციებით.</p>
+        <div class="dash-search">
+          <input type="search" id="topic-search" placeholder="ძებნა თემებში… (მაგ: კლასტერიზაცია)" aria-label="თემების ძებნა">
+          <div class="filter-chips">
+            <button class="chip is-active" data-filter="all">ყველა</button>
+            <button class="chip" data-filter="not-started">დაწყებული არაა</button>
+            <button class="chip" data-filter="in-progress">მიმდინარე</button>
+            <button class="chip" data-filter="done">დასრულებული</button>
+          </div>
+        </div>
+      </div>
+      <div class="gradient-border reveal reveal-delay-1">
+        <div class="glass overall-card">
+          <svg class="ring" width="120" height="120" viewBox="0 0 120 120">
+            <circle class="ring-track" cx="60" cy="60" r="52"/>
+            <circle class="ring-fill" id="overall-ring" cx="60" cy="60" r="52" stroke-dasharray="326.7" stroke-dashoffset="326.7"/>
+          </svg>
+          <div>
+            <strong id="overall-pct" style="font-family:var(--font-mono); font-size:var(--fs-lg); color:var(--accent-cyan);">0%</strong>
+            <p class="text-muted" style="margin:0; font-size:var(--fs-xs);">საერთო პროგრესი</p>
+            <div class="overall-stats">
+              <span id="stat-quizzes">0 ქვიზი</span>
+              <span id="stat-avg">საშ. 0%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>სასწავლო თემები</h2>
+        <p class="text-muted">დააჭირე ბარათს და გადადი ინტერაქტიულ გაკვეთილზე.</p>
+      </div>
+      <div class="topics-grid" id="topics-grid"><!-- JS renders cards --></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container two-col">
+      <div class="reveal">
+        <div class="section-head">
+          <h2>საზოგადოების განხილვები</h2>
+          <p class="text-muted">რეალურ დროში ჩატვირთული განხილვები (fetch API დემონსტრაცია).</p>
+        </div>
+        <div id="discussions-list" class="discussions-list">
+          <div class="skel" style="height:74px;margin-bottom:10px;"></div>
+          <div class="skel" style="height:74px;margin-bottom:10px;"></div>
+          <div class="skel" style="height:74px;"></div>
+        </div>
+      </div>
+
+      <div class="reveal reveal-delay-1" id="leaderboard">
+        <div class="section-head">
+          <h2>ლიდერბორდი 🏆</h2>
+          <p class="text-muted">ტოპ შედეგები ქვიზებში.</p>
+        </div>
+        <div class="gradient-border">
+          <div class="glass leaderboard-card" id="leaderboard-list">
+            <div class="skel" style="height:52px;margin-bottom:10px;"></div>
+            <div class="skel" style="height:52px;margin-bottom:10px;"></div>
+            <div class="skel" style="height:52px;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <span>© 2026 AITUTOR — ფინალური პროექტი, ფრონტ-ენდ დეველოპმენტი</span>
+    <ul class="footer-links">
+      <li><a href="index.html">გამოსვლა</a></li>
+      <li><a href="#" id="matrix-toggle">matrix ✨</a></li>
+    </ul>
+  </div>
+</footer>
+
+<button class="btn btn-icon btn-primary to-top" aria-label="ზემოთ ასვლა">↑</button>
+
+<script src="js/utils.js"></script>
+<script src="js/api.js"></script>
+<script src="js/lessons-data.js"></script>
+<script src="js/quiz-data.js"></script>
+<script src="js/particles.js"></script>
+<script src="js/theme.js"></script>
+<script src="js/nav.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

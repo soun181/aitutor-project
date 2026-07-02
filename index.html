@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ka" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>AITUTOR — შესვლა და რეგისტრაცია</title>
+<meta name="description" content="AITUTOR — ინტერაქციული პლატფორმა მანქანური სწავლების შესასწავლად ქართულ ენაზე.">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700&family=Noto+Serif+Georgian:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/variables.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+
+<div class="loader-screen" aria-hidden="true">
+  <div class="loader-ring"></div>
+  <span>იტვირთება AITUTOR…</span>
+</div>
+
+<div class="bg-layer"><canvas id="bg-particles"></canvas></div>
+<canvas id="bg-matrix" class="matrix-canvas"></canvas>
+<div class="bg-mesh" aria-hidden="true"><span></span><span></span><span></span></div>
+<div class="bg-grid" aria-hidden="true"></div>
+
+<header class="site-header" style="position:absolute;">
+  <div class="container">
+    <a href="index.html" class="logo"><span class="dot">●</span> AITUTOR</a>
+    <div class="nav-actions">
+      <button class="btn btn-icon btn-ghost theme-toggle" aria-label="თემის შეცვლა" aria-pressed="false"><span data-icon>☀️</span></button>
+    </div>
+  </div>
+</header>
+
+<main class="auth-shell">
+  <section class="auth-hero entrance">
+    <span class="eyebrow">MACHINE LEARNING · ქართულად</span>
+    <h1>ისწავლე მანქანური<br><span class="text-gradient">სწავლება</span> — ინტერაქტიულად</h1>
+    <p>AITUTOR გასწავლის სამივე მთავარ მიდგომას — ზედამხედველობით, არაზედამხედველობით და განმტკიცებით სწავლებას — ცოცხალი სიმულაციებით, ფორმულებით და ქვიზებით.</p>
+    <ul class="auth-hero-points">
+      <li>🎯 ინტერაქტიული დემონსტრაციები თითოეულ თემაზე</li>
+      <li>🧠 ფორმულების განმარტება ნაბიჯ-ნაბიჯ</li>
+      <li>🏆 ქვიზები, პროგრესი და სერტიფიკატები</li>
+    </ul>
+  </section>
+
+  <section class="auth-card-wrap entrance entrance-d2">
+    <div class="gradient-border">
+      <div class="glass auth-card">
+        <div class="tabs" id="auth-tabs" role="tablist">
+          <button class="tab-btn is-active" data-tab="login" role="tab" aria-selected="true">შესვლა</button>
+          <button class="tab-btn" data-tab="register" role="tab" aria-selected="false">რეგისტრაცია</button>
+        </div>
+
+        <!-- LOGIN -->
+        <form id="login-form" class="auth-form" novalidate>
+          <div class="field">
+            <label for="login-email">ელ. ფოსტა</label>
+            <input type="email" id="login-email" autocomplete="email" placeholder="name@gmail.com" required>
+            <div class="field-hint"></div>
+          </div>
+          <div class="field">
+            <label for="login-password">პაროლი</label>
+            <div class="input-wrap">
+              <input type="password" id="login-password" autocomplete="current-password" placeholder="••••••••" required>
+              <button type="button" class="pw-toggle" data-target="login-password" aria-label="პაროლის ჩვენება">👁️</button>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block shimmer">
+            <span class="btn-label">შესვლა</span>
+          </button>
+          <p class="auth-note">ლექტორი ხართ? შედით თქვენი ავტორიზებული მეილით — სისტემა ავტომატურად ამოგცნობთ.</p>
+        </form>
+
+        <!-- REGISTER -->
+        <form id="register-form" class="auth-form" novalidate hidden>
+          <div class="field">
+            <label>თქვენ ხართ</label>
+            <div class="role-select">
+              <div class="role-card is-active" data-role="student" tabindex="0" role="button">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5-10-5z"/><path d="M6 12v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg>
+                <strong>სტუდენტი</strong>
+                <span>ვსწავლობ ML-ს</span>
+              </div>
+              <div class="role-card" data-role="lecturer" tabindex="0" role="button">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+                <strong>ლექტორი</strong>
+                <span>ვმართავ კურსს</span>
+              </div>
+            </div>
+            <div class="field-hint" id="role-hint"></div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="reg-first">სახელი</label>
+              <input type="text" id="reg-first" autocomplete="given-name" required>
+            </div>
+            <div class="field">
+              <label for="reg-last">გვარი</label>
+              <input type="text" id="reg-last" autocomplete="family-name" required>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="reg-email">ელ. ფოსტა (მხოლოდ @gmail.com)</label>
+            <input type="email" id="reg-email" autocomplete="email" placeholder="name@gmail.com" required>
+            <div class="field-hint" id="email-hint"></div>
+          </div>
+
+          <div class="field">
+            <label for="reg-password">პაროლი</label>
+            <div class="input-wrap">
+              <input type="password" id="reg-password" autocomplete="new-password" placeholder="მინ. 8 სიმბოლო" required>
+              <button type="button" class="pw-toggle" data-target="reg-password" aria-label="პაროლის ჩვენება">👁️</button>
+            </div>
+            <div class="pw-meter"><i></i><i></i><i></i><i></i></div>
+            <div class="field-hint" id="pw-hint"></div>
+          </div>
+
+          <div class="field">
+            <label for="reg-password2">გაიმეორეთ პაროლი</label>
+            <input type="password" id="reg-password2" autocomplete="new-password" placeholder="••••••••" required>
+            <div class="field-hint" id="pw2-hint"></div>
+          </div>
+
+          <label class="checkbox-row">
+            <input type="checkbox" id="reg-terms" required>
+            <span>ვეთანხმები წესებს და ვადასტურებ, რომ ჩემი მონაცემები გამოყენებული იქნება მხოლოდ სასწავლო პლატფორმის ფარგლებში.</span>
+          </label>
+
+          <button type="submit" class="btn btn-primary btn-block shimmer" style="margin-top: var(--space-sm);">
+            <span class="btn-label">ანგარიშის შექმნა</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <span>© 2026 AITUTOR — ფინალური პროექტი, ფრონტ-ენდ დეველოპმენტი</span>
+    <ul class="footer-links">
+      <li><a href="#" data-open-terms>წესები</a></li>
+      <li><a href="#" id="matrix-toggle">matrix ✨</a></li>
+    </ul>
+  </div>
+</footer>
+
+<div class="cookie-banner glass">
+  <p>🍪 ეს საიტი იყენებს cookies-ს, რათა დაიმახსოვროს თქვენი პრეფერენციები (თემა, პროგრესი). დეტალურად შეგიძლიათ იხილოთ ჩვენს კონფიდენციალურობის პოლიტიკაში.</p>
+  <div class="actions">
+    <button class="btn btn-ghost btn-sm" data-cookie="reject">უარყოფა</button>
+    <button class="btn btn-primary btn-sm" data-cookie="accept">დათანხმება</button>
+  </div>
+</div>
+
+<script src="js/utils.js"></script>
+<script src="js/api.js"></script>
+<script src="js/particles.js"></script>
+<script src="js/theme.js"></script>
+<script src="js/nav.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>

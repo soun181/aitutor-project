@@ -1,0 +1,95 @@
+/* ============================================================
+   AITUTOR — MOTION
+   ============================================================ */
+
+/* ---- Cursor glow (desktop only, follows pointer) ---- */
+.cursor-glow {
+  position: fixed;
+  top: 0; left: 0;
+  width: 420px; height: 420px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0,229,255,0.10), transparent 70%);
+  pointer-events: none;
+  z-index: 1;
+  transform: translate(-50%, -50%);
+  transition: opacity var(--dur-base);
+  will-change: transform;
+}
+@media (hover: none) { .cursor-glow { display: none; } }
+
+/* ---- Matrix rain canvas ---- */
+.matrix-canvas {
+  position: fixed; inset: 0; z-index: -2;
+  opacity: 0; transition: opacity 1s var(--ease-out);
+  pointer-events: none;
+}
+.matrix-canvas.is-on { opacity: 0.18; }
+[data-theme="light"] .matrix-canvas.is-on { opacity: 0.08; }
+
+/* ---- gradient text ---- */
+.text-gradient {
+  background: var(--accent-gradient);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+}
+
+/* ---- floating ---- */
+.float { animation: floatY 6s ease-in-out infinite; }
+.float-slow { animation: floatY 9s ease-in-out infinite; }
+@keyframes floatY { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+
+/* ---- fade/slide-up entrance sequence (hero) ---- */
+.entrance { opacity: 0; transform: translateY(24px); animation: entranceIn 0.9s var(--ease-out) forwards; }
+.entrance-d1 { animation-delay: .1s; }
+.entrance-d2 { animation-delay: .25s; }
+.entrance-d3 { animation-delay: .4s; }
+.entrance-d4 { animation-delay: .55s; }
+@keyframes entranceIn { to { opacity: 1; transform: translateY(0); } }
+
+/* ---- typing caret ---- */
+.typewriter::after {
+  content: "▌"; margin-left: 4px; color: var(--accent-cyan);
+  animation: blink 1s step-end infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+/* ---- 3D tilt (JS sets --rx / --ry via inline style) ---- */
+.tilt {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 120ms var(--ease-out);
+  transform-style: preserve-3d;
+}
+.tilt .tilt-glare {
+  position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,0.12), transparent 60%);
+  opacity: var(--glare-o, 0); transition: opacity 150ms;
+}
+
+/* ---- pulse ring (used for live/recording indicators) ---- */
+.pulse-ring { position: relative; }
+.pulse-ring::before {
+  content: ""; position: absolute; inset: -6px; border-radius: inherit;
+  border: 1.5px solid var(--accent-cyan); opacity: 0;
+  animation: pulseRing 2.4s ease-out infinite;
+}
+@keyframes pulseRing { 0% { opacity: .55; transform: scale(.9);} 100% { opacity: 0; transform: scale(1.25);} }
+
+/* ---- confetti piece (certificate / quiz win) ---- */
+.confetti { position: fixed; top: -12px; z-index: 900; border-radius: 2px; pointer-events: none; animation: confettiFall linear forwards; }
+@keyframes confettiFall {
+  to { transform: translateY(110vh) rotate(540deg); opacity: 0.2; }
+}
+
+/* ---- page fade transition ---- */
+body.page-transition { animation: pageIn .5s var(--ease-out); }
+@keyframes pageIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---- shimmer sweep (used on hero cta / buttons) ---- */
+.shimmer { position: relative; overflow: hidden; }
+.shimmer::after {
+  content: ""; position: absolute; top: 0; left: -60%; width: 40%; height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255,255,255,.35), transparent);
+  transform: skewX(-20deg);
+  animation: shimmerMove 3.2s ease-in-out infinite;
+}
+@keyframes shimmerMove { 0% { left: -60%; } 60%,100% { left: 130%; } }

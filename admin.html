@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ka" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>AITUTOR — ლექტორის პანელი</title>
+<meta name="description" content="ლექტორის მართვის პანელი — თემების და სტუდენტების მართვა.">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700&family=Noto+Serif+Georgian:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/variables.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+<div class="loader-screen" aria-hidden="true">
+  <div class="loader-ring"></div>
+  <span>იტვირთება ადმინ-პანელი…</span>
+</div>
+
+<div class="bg-layer"><canvas id="bg-particles"></canvas></div>
+<div class="bg-mesh" aria-hidden="true"><span></span><span></span><span></span></div>
+<div class="bg-grid" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="container">
+    <a href="admin.html" class="logo"><span class="dot">●</span> AITUTOR <span class="badge badge-violet" style="margin-left:8px;">ლექტორი</span></a>
+    <nav class="main-nav" aria-label="მთავარი ნავიგაცია">
+      <ul>
+        <li><a href="admin.html" class="is-active">პანელი</a></li>
+        <li><a href="dashboard.html">სტუდენტის ხედი</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <button class="btn btn-icon btn-ghost theme-toggle" aria-label="თემის შეცვლა"><span data-icon>☀️</span></button>
+      <span data-auth-slot></span>
+      <button class="burger" aria-label="მენიუ"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-drawer">
+  <ul>
+    <li><a href="admin.html">პანელი</a></li>
+    <li><a href="dashboard.html">სტუდენტის ხედი</a></li>
+  </ul>
+</div>
+
+<main class="container admin-shell">
+
+  <section class="section" style="padding-top: calc(var(--header-h) + var(--space-lg));">
+    <div class="section-head reveal">
+      <span class="eyebrow">ADMIN MODE</span>
+      <h1>ლექტორის პანელი</h1>
+      <p class="text-muted">მართე სასწავლო თემები და თვალი ადევნე სტუდენტების პროგრესს.</p>
+    </div>
+
+    <div class="admin-stats reveal" id="admin-stats"></div>
+  </section>
+
+  <section class="section">
+    <div class="section-head-row">
+      <div class="section-head" style="margin-bottom:0;">
+        <h2>სასწავლო თემები</h2>
+        <p class="text-muted">დაამატე, დაარედაქტირე ან წაშალე თემა.</p>
+      </div>
+      <button class="btn btn-primary shimmer" id="add-lesson-btn">+ ახალი თემა</button>
+    </div>
+    <div class="admin-lessons-grid" id="admin-lessons-grid"></div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>რეგისტრირებული სტუდენტები</h2>
+      <p class="text-muted">სტუდენტთა სია და მათი პროგრესი.</p>
+    </div>
+    <div class="glass" style="padding: var(--space-md); overflow-x:auto;">
+      <table class="students-table" id="students-table">
+        <thead><tr><th>სახელი გვარი</th><th>ელ. ფოსტა</th><th>რეგისტრაცია</th><th>საშ. პროგრესი</th><th>ქვიზები</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <span>© 2026 AITUTOR — ლექტორის პანელი</span>
+    <ul class="footer-links"><li><a href="dashboard.html">სტუდენტის ხედი</a></li></ul>
+  </div>
+</footer>
+
+<!-- Lesson editor modal -->
+<div class="modal-overlay" id="lesson-modal-overlay">
+  <div class="modal glass">
+    <button class="btn btn-icon btn-ghost modal-close" id="close-modal-btn" aria-label="დახურვა">✕</button>
+    <h3 id="modal-title">თემის რედაქტირება</h3>
+    <div class="tabs" id="modal-tabs" style="margin-bottom: var(--space-md);">
+      <button class="tab-btn is-active" data-panel="basic">ძირითადი</button>
+      <button class="tab-btn" data-panel="sections">სექციები</button>
+      <button class="tab-btn" data-panel="faq">FAQ</button>
+      <button class="tab-btn" data-panel="realworld">გამოყენება</button>
+    </div>
+
+    <form id="lesson-form">
+      <div class="modal-panel" data-panel="basic">
+        <div class="field-row">
+          <div class="field"><label for="f-title">სათაური (ქართულად)</label><input type="text" id="f-title" required></div>
+          <div class="field"><label for="f-subtitle">ქვესათაური (ინგლისურად)</label><input type="text" id="f-subtitle" required></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="f-icon">Emoji</label><input type="text" id="f-icon" maxlength="4" placeholder="🎯"></div>
+          <div class="field"><label for="f-color">ფერი</label>
+            <select id="f-color"><option value="cyan">Cyan</option><option value="violet">Violet</option><option value="mint">Mint</option><option value="amber">Amber</option></select>
+          </div>
+        </div>
+        <div class="field"><label for="f-demo">ინტერაქტიული დემო</label>
+          <select id="f-demo">
+            <option value="none">არცერთი</option>
+            <option value="classification">კლასიფიკაცია</option>
+            <option value="regression">რეგრესია</option>
+            <option value="clustering">კლასტერიზაცია (K-means)</option>
+            <option value="rl">Q-learning (grid world)</option>
+          </select>
+        </div>
+        <div class="field"><label for="f-summary">მოკლე აღწერა</label><textarea id="f-summary" rows="3" required></textarea></div>
+      </div>
+
+      <div class="modal-panel" data-panel="sections" hidden>
+        <div id="sections-list"></div>
+        <button type="button" class="btn btn-ghost btn-sm" id="add-section-btn">+ სექციის დამატება</button>
+      </div>
+
+      <div class="modal-panel" data-panel="faq" hidden>
+        <div id="faq-list"></div>
+        <button type="button" class="btn btn-ghost btn-sm" id="add-faq-btn">+ კითხვის დამატება</button>
+      </div>
+
+      <div class="modal-panel" data-panel="realworld" hidden>
+        <div id="realworld-list"></div>
+        <button type="button" class="btn btn-ghost btn-sm" id="add-realworld-btn">+ მაგალითის დამატება</button>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-danger" id="delete-lesson-btn">🗑 თემის წაშლა</button>
+        <button type="submit" class="btn btn-primary">შენახვა</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="js/utils.js"></script>
+<script src="js/api.js"></script>
+<script src="js/lessons-data.js"></script>
+<script src="js/quiz-data.js"></script>
+<script src="js/particles.js"></script>
+<script src="js/theme.js"></script>
+<script src="js/nav.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

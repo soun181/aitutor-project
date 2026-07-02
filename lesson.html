@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ka" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title id="page-title">AITUTOR — გაკვეთილი</title>
+<meta name="description" content="ინტერაქტიული გაკვეთილი მანქანური სწავლების შესახებ.">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700&family=Noto+Serif+Georgian:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/variables.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/lesson.css">
+</head>
+<body>
+
+<div class="loader-screen" aria-hidden="true">
+  <div class="loader-ring"></div>
+  <span>იტვირთება გაკვეთილი…</span>
+</div>
+
+<div class="bg-layer"><canvas id="bg-particles"></canvas></div>
+<canvas id="bg-matrix" class="matrix-canvas"></canvas>
+<div class="bg-mesh" aria-hidden="true"><span></span><span></span><span></span></div>
+<div class="bg-grid" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="container">
+    <a href="dashboard.html" class="logo"><span class="dot">●</span> AITUTOR</a>
+    <nav class="main-nav" aria-label="მთავარი ნავიგაცია">
+      <ul>
+        <li><a href="dashboard.html">დაფა</a></li>
+        <li><a href="quiz.html">ქვიზი</a></li>
+        <li><a href="dashboard.html#leaderboard">ლიდერბორდი</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <button class="btn btn-icon btn-ghost theme-toggle" aria-label="თემის შეცვლა"><span data-icon>☀️</span></button>
+      <span data-auth-slot></span>
+      <button class="burger" aria-label="მენიუ"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-drawer">
+  <ul>
+    <li><a href="dashboard.html">დაფა</a></li>
+    <li><a href="quiz.html">ქვიზი</a></li>
+    <li><a href="dashboard.html#leaderboard">ლიდერბორდი</a></li>
+  </ul>
+</div>
+
+<main id="lesson-root">
+  <!-- lesson.js renders everything below into these containers -->
+  <section class="lesson-hero">
+    <div class="container" id="lesson-hero-content"></div>
+  </section>
+
+  <nav class="lesson-subnav-wrap" aria-label="გაკვეთილის სექციები">
+    <div class="container lesson-subnav" id="lesson-subnav"></div>
+  </nav>
+
+  <div class="container">
+    <div id="lesson-sections" class="lesson-sections"></div>
+
+    <section class="section" id="demo-section">
+      <div class="section-head reveal">
+        <span class="eyebrow" id="demo-eyebrow">ინტერაქტიული დემო</span>
+        <h2 id="demo-title">სცადე თავად</h2>
+        <p class="text-muted" id="demo-desc"></p>
+      </div>
+      <div class="gradient-border reveal">
+        <div class="glass demo-panel" id="demo-panel"><!-- simulations.js renders canvas UI --></div>
+      </div>
+    </section>
+
+    <section class="section" id="faq-section">
+      <div class="section-head reveal">
+        <span class="eyebrow">ხშირად დასმული კითხვები</span>
+        <h2>კითხვები და პასუხები</h2>
+      </div>
+      <div class="glass" style="padding: var(--space-md) var(--space-lg);">
+        <div class="accordion" id="faq-accordion"></div>
+      </div>
+    </section>
+
+    <section class="section" id="realworld-section">
+      <div class="section-head reveal">
+        <span class="eyebrow">რეალურ სამყაროში</span>
+        <h2>სად გამოიყენება ეს პრაქტიკაში</h2>
+      </div>
+      <div class="realworld-grid" id="realworld-grid"></div>
+    </section>
+
+    <section class="section lesson-cta reveal">
+      <div class="gradient-border">
+        <div class="glass lesson-cta-card">
+          <div>
+            <h3>მზად ხარ ცოდნის შესამოწმებლად?</h3>
+            <p class="text-muted" style="margin:0;">გაიარე ამ თემის ქვიზი — დროსთან, ქულებთან და შემთხვევით კითხვებთან ერთად.</p>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-ghost" id="mark-complete-btn">დასრულებულად მონიშვნა ✓</button>
+            <a class="btn btn-primary shimmer" id="quiz-cta-link" href="quiz.html">ქვიზის დაწყება →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <nav class="topic-pager" id="topic-pager"></nav>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <span>© 2026 AITUTOR — ფინალური პროექტი, ფრონტ-ენდ დეველოპმენტი</span>
+    <ul class="footer-links">
+      <li><a href="dashboard.html">დაფა</a></li>
+      <li><a href="#" id="matrix-toggle">matrix ✨</a></li>
+    </ul>
+  </div>
+</footer>
+
+<button class="btn btn-icon btn-primary to-top" aria-label="ზემოთ ასვლა">↑</button>
+
+<script src="js/utils.js"></script>
+<script src="js/api.js"></script>
+<script src="js/lessons-data.js"></script>
+<script src="js/particles.js"></script>
+<script src="js/theme.js"></script>
+<script src="js/nav.js"></script>
+<script src="js/simulations.js"></script>
+<script src="js/lesson.js"></script>
+</body>
+</html>

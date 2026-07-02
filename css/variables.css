@@ -1,0 +1,107 @@
+/* ============================================================
+   AITUTOR — DESIGN TOKENS
+   კონცეფცია: ძველი ქართული დამწერლობა + მომავლის ალგორითმები.
+   ფონი წარმოადგენს ნეირონულ ქსელს, რომელიც უწყვეტად
+   კლასტერდება და საზღვრებს სახავს — პლატფორმა ვიზუალურადაც
+   „სწავლობს" საკუთარ თავზე.
+   ============================================================ */
+
+:root {
+  /* ---- ფერები: საბაზისო ---- */
+  --bg-void: #080b14;
+  --bg-deep: #0c1120;
+  --bg-surface: #10162b;
+  --bg-surface-2: #141b33;
+
+  --glass-bg: rgba(15, 21, 38, 0.55);
+  --glass-bg-light: rgba(22, 29, 51, 0.4);
+  --glass-border: rgba(140, 170, 255, 0.14);
+  --glass-border-strong: rgba(140, 170, 255, 0.28);
+
+  /* ---- ფერები: აქცენტები (თითოეული სასწავლო ტიპისთვის) ---- */
+  --accent-cyan: #00e5ff;      /* supervised — ზუსტი, მიმართული */
+  --accent-cyan-dim: #00b8cc;
+  --accent-violet: #9d6bff;    /* reinforcement — გადაწყვეტილება, სტრატეგია */
+  --accent-violet-dim: #7d4fd6;
+  --accent-mint: #00ffa8;      /* unsupervised — აღმოჩენა, ზრდა */
+  --accent-mint-dim: #00cc86;
+  --accent-amber: #ffb627;     /* tools / გაფრთხილება */
+  --accent-rose: #ff4d6d;      /* შეცდომა / წაშლა */
+
+  --accent-gradient: linear-gradient(135deg, var(--accent-cyan) 0%, var(--accent-violet) 100%);
+
+  /* ---- ტექსტი ---- */
+  --text-primary: #edf1fb;
+  --text-secondary: #b7bfdb;
+  --text-muted: #8792b0;
+  --text-dim: #565f80;
+  --text-on-accent: #061019;
+
+  /* ---- ტიპოგრაფია ---- */
+  --font-display: 'Noto Serif Georgian', 'Noto Serif', serif;
+  --font-body: 'Noto Sans Georgian', 'Noto Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+
+  --fs-xs: clamp(0.72rem, 0.68rem + 0.2vw, 0.8rem);
+  --fs-sm: clamp(0.85rem, 0.8rem + 0.25vw, 0.95rem);
+  --fs-base: clamp(0.95rem, 0.9rem + 0.3vw, 1.05rem);
+  --fs-md: clamp(1.1rem, 1rem + 0.5vw, 1.35rem);
+  --fs-lg: clamp(1.4rem, 1.2rem + 1vw, 1.9rem);
+  --fs-xl: clamp(1.9rem, 1.5rem + 2vw, 2.8rem);
+  --fs-2xl: clamp(2.4rem, 1.8rem + 3vw, 4.2rem);
+  --fs-3xl: clamp(3rem, 2.2rem + 4.5vw, 6rem);
+
+  /* ---- სივრცე ---- */
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.5rem;
+  --space-xs: 0.75rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2.5rem;
+  --space-xl: 4rem;
+  --space-2xl: 6rem;
+  --space-3xl: 9rem;
+
+  /* ---- ფორმა / ჩრდილი ---- */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-full: 999px;
+
+  --shadow-glow-cyan: 0 0 40px rgba(0, 229, 255, 0.25);
+  --shadow-glow-violet: 0 0 40px rgba(157, 107, 255, 0.25);
+  --shadow-card: 0 20px 60px -20px rgba(0, 0, 0, 0.6);
+  --shadow-lift: 0 30px 80px -25px rgba(0, 0, 0, 0.75);
+
+  /* ---- გადასვლები ---- */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-fast: 150ms;
+  --dur-base: 300ms;
+  --dur-slow: 600ms;
+
+  --container-w: 1240px;
+  --header-h: 76px;
+}
+
+/* ---- ღია თემა (Light mode) ---- */
+[data-theme="light"] {
+  --bg-void: #eef1fb;
+  --bg-deep: #e6e9f7;
+  --bg-surface: #ffffff;
+  --bg-surface-2: #f5f6fd;
+
+  --glass-bg: rgba(255, 255, 255, 0.6);
+  --glass-bg-light: rgba(255, 255, 255, 0.45);
+  --glass-border: rgba(60, 70, 130, 0.12);
+  --glass-border-strong: rgba(60, 70, 130, 0.22);
+
+  --text-primary: #10132a;
+  --text-secondary: #3a4166;
+  --text-muted: #6b7394;
+  --text-dim: #9aa1c0;
+  --text-on-accent: #061019;
+
+  --shadow-card: 0 20px 60px -25px rgba(30, 40, 90, 0.25);
+  --shadow-lift: 0 30px 80px -25px rgba(30, 40, 90, 0.3);
+}

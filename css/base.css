@@ -1,0 +1,171 @@
+/* ============================================================
+   AITUTOR — BASE
+   ============================================================ */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg-void);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: var(--fs-base);
+  line-height: 1.65;
+  overflow-x: hidden;
+  transition: background var(--dur-slow) var(--ease-out), color var(--dur-slow) var(--ease-out);
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.15;
+  margin: 0 0 var(--space-sm);
+  letter-spacing: -0.01em;
+}
+
+h1 { font-size: var(--fs-3xl); }
+h2 { font-size: var(--fs-2xl); }
+h3 { font-size: var(--fs-lg); }
+h4 { font-size: var(--fs-md); }
+
+p { margin: 0 0 var(--space-sm); color: var(--text-secondary); }
+
+a { color: var(--accent-cyan); text-decoration: none; }
+
+ul, ol { padding-left: 1.2em; }
+
+button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+
+img, svg, canvas { display: block; max-width: 100%; }
+
+/* ---- ხილვადი focus — ყოველთვის ---- */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--accent-cyan);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+::selection { background: var(--accent-cyan); color: var(--text-on-accent); }
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--bg-deep); }
+::-webkit-scrollbar-thumb { background: var(--glass-border-strong); border-radius: var(--radius-full); }
+::-webkit-scrollbar-thumb:hover { background: var(--accent-cyan-dim); }
+
+/* ---- კონტეინერები ---- */
+.container {
+  width: 100%;
+  max-width: var(--container-w);
+  margin-inline: auto;
+  padding-inline: var(--space-md);
+}
+
+.section { padding-block: var(--space-2xl); position: relative; }
+
+@media (max-width: 768px) {
+  .section { padding-block: var(--space-xl); }
+  .container { padding-inline: var(--space-sm); }
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-cyan);
+}
+.eyebrow::before {
+  content: "";
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 8px currentColor;
+}
+
+.text-muted { color: var(--text-muted) !important; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
+
+/* ---- ფონის ფენები (ყველა გვერდზე გამეორებადი) ---- */
+.bg-layer {
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+  overflow: hidden;
+  pointer-events: none;
+}
+.bg-layer canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+.bg-mesh {
+  position: fixed;
+  inset: -10%;
+  z-index: -4;
+  filter: blur(90px);
+  opacity: 0.55;
+  pointer-events: none;
+}
+.bg-mesh span {
+  position: absolute;
+  border-radius: 50%;
+  mix-blend-mode: screen;
+}
+.bg-mesh span:nth-child(1) {
+  width: 45vw; height: 45vw; top: -10%; left: -8%;
+  background: radial-gradient(circle, var(--accent-cyan), transparent 70%);
+  animation: drift1 22s ease-in-out infinite;
+}
+.bg-mesh span:nth-child(2) {
+  width: 40vw; height: 40vw; bottom: -12%; right: -6%;
+  background: radial-gradient(circle, var(--accent-violet), transparent 70%);
+  animation: drift2 26s ease-in-out infinite;
+}
+.bg-mesh span:nth-child(3) {
+  width: 30vw; height: 30vw; top: 40%; left: 55%;
+  background: radial-gradient(circle, var(--accent-mint), transparent 70%);
+  animation: drift3 30s ease-in-out infinite;
+}
+[data-theme="light"] .bg-mesh { opacity: 0.25; }
+
+@keyframes drift1 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(6vw,8vw)} }
+@keyframes drift2 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(-7vw,-5vw)} }
+@keyframes drift3 { 0%,100%{transform:translate(0,0) scale(1)} 50%{transform:translate(-4vw,6vw) scale(1.15)} }
+
+.bg-grid {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background-image:
+    linear-gradient(var(--glass-border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--glass-border) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
+  opacity: 0.5;
+  pointer-events: none;
+}
